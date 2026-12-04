@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Expense & Budget Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    input, button { padding: 8px; margin: 4px 0; }
+    li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h2>Expense &amp; Budget Tracker</h2>
+  <p>Total Spent: ₹<span id="total">0</span></p>
+  <input id="title" placeholder="Expense name (e.g., Groceries)" />
+  <input id="amount" type="number" placeholder="Amount (₹)" />
+  <button onclick="addExpense()">Add Expense</button>
+  <ul id="list"></ul>
+  <script>
+    let total = 0;
+    function addExpense() {
+      const title = document.getElementById('title').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+      if (!title || amount <= 0) return;
+      total += amount;
+      document.getElementById('total').textContent = total;
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${title}</span><strong>₹${amount}</strong>`;
+      document.getElementById('list').appendChild(li);
+      document.getElementById('title').value = '';
+      document.getElementById('amount').value = '';
+    }
+  </script>
+</body>
+</html>
